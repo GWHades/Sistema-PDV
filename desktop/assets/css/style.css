@@ -1,0 +1,489 @@
+/* =========================================
+   ARQUIVO CSS COMPLETO E CONSOLIDADO
+   PDV_WB_TECHLAND_PRO - Versão Refinada
+   ========================================= */
+
+/* --- Variáveis de Cor e Tema --- */
+:root {
+    --cor-primaria: #007bff;
+    --cor-primaria-hover: #0056b3;
+    --cor-sucesso: #28a745;
+    --cor-sucesso-hover: #218838;
+    --cor-perigo: #dc3545;
+    --cor-perigo-hover: #c82333;
+    --cor-fundo: #f4f7f9;
+    --cor-card: #ffffff;
+    --cor-texto-principal: #2c3e50;
+    --cor-texto-secundario: #555;
+    --cor-borda: #eef2f5;
+    --cor-borda-input: #dde2e7;
+    --sombra-card: 0 4px 15px rgba(0, 0, 0, 0.07);
+    --sombra-card-hover: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Reset e Padrões Globais --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+}
+
+/* --- Layout Principal e Containers --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--cor-card);
+    border-bottom: 2px solid var(--cor-borda);
+}
+.main-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--cor-texto-principal);
+}
+.main-header nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: var(--cor-primaria);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.main-header nav a:hover {
+    color: var(--cor-primaria-hover);
+    text-decoration: underline;
+}
+.main-content {
+    padding: 20px 30px;
+}
+
+.header-venda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.venda-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: flex-start;
+}
+.coluna-produtos {
+    flex: 1;
+    min-width: 320px;
+}
+.coluna-carrinho {
+    flex: 2;
+    min-width: 400px;
+}
+
+/* --- Componentes: Card, Tabela, Modal, Alertas --- */
+.card {
+    background-color: var(--cor-card);
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: var(--sombra-card);
+    border: 1px solid var(--cor-borda);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-card-hover);
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid transparent;
+}
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border-color: #ffeeba;
+}
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border-color: #bee5eb;
+}
+
+/* Tabelas de Dados Padronizadas */
+.table-data {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.table-data thead tr {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    text-align: left;
+}
+.table-data th,
+.table-data td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+}
+.table-data tbody tr {
+    background-color: var(--cor-card);
+}
+.table-data tbody tr:nth-of-type(even) {
+    background-color: #f9f9f9;
+}
+.table-data tbody tr:hover {
+    background-color: #f1f1f1;
+}
+.table-data .actions {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Tabela do Carrinho */
+.tabela-carrinho {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+.tabela-carrinho th,
+.tabela-carrinho td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+    vertical-align: middle;
+}
+.tabela-carrinho th {
+    background-color: var(--cor-fundo);
+    font-weight: 600;
+    color: #343a40;
+    font-size: 0.9rem;
+}
+.tabela-carrinho tbody tr:last-child td {
+    border-bottom: none;
+}
+.carrinho-vazio {
+    text-align: center;
+    color: #888;
+    padding: 30px 0 !important;
+}
+.total-carrinho {
+    text-align: right;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--cor-texto-principal);
+    margin: 20px 0;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background-color: var(--cor-fundo);
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+.close-button {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #888;
+}
+.resumo-lista {
+    list-style: none;
+    padding: 0;
+}
+.resumo-lista li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 1.1rem;
+}
+
+/* --- Formulários --- */
+.form-container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+}
+form {
+    margin-bottom: 0;
+}
+form label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+    color: var(--cor-texto-secundario);
+    font-size: 0.9rem;
+}
+fieldset {
+    border: 1px solid var(--cor-borda);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+legend {
+    font-weight: 600;
+    color: var(--cor-texto-principal);
+    padding: 0 10px;
+    margin-left: 10px;
+}
+
+/* ATUALIZAÇÃO: Estilos de formulário corrigidos */
+form input,
+form select,
+.form-control {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #fcfdff; /* Fundo claro para o tema padrão */
+    border: 1px solid var(--cor-borda-input);
+    color: var(--cor-texto-principal); /* Cor de texto escura para o tema padrão */
+}
+form input:focus,
+form select:focus {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+    outline: none;
+}
+
+/* Prevenção de fundo branco no autofill do Chrome no tema claro */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px var(--cor-card) inset !important;
+    -webkit-text-fill-color: var(--cor-texto-principal) !important;
+}
+
+
+/* --- Botões --- */
+.btn,
+button {
+    background-color: var(--cor-primaria);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 6px;
+    border: none;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+.btn:hover,
+button:hover {
+    background-color: var(--cor-primaria-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.btn-danger {
+    background-color: var(--cor-perigo);
+}
+.btn-danger:hover {
+    background-color: var(--cor-perigo-hover);
+}
+.btn-success {
+    background-color: var(--cor-sucesso);
+}
+.btn-success:hover {
+    background-color: var(--cor-sucesso-hover);
+}
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+.btn-full-width {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* --- Componentes do Dashboard --- */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.card-info {
+    flex-grow: 1;
+}
+.card-info h3 {
+    font-size: 1rem;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 15px;
+}
+.card-dado {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+.card-info small {
+    color: #777;
+    margin-top: 10px;
+    display: block;
+}
+.acoes-rapidas {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* --- Classes Utilitárias e Rodapé --- */
+.text-center {
+    text-align: center;
+}
+.divisor {
+    border: none;
+    height: 1px;
+    background-color: var(--cor-borda);
+    margin: 25px 0;
+}
+footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cor-borda);
+    font-size: 0.9rem;
+    color: #888;
+    text-align: center;
+}
+
+/* Estilos do Cabeçalho com Logo */
+.header-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.header-logo {
+    height: 105px;
+    width: auto;
+}
+
+/* --- ATUALIZAÇÃO: Modo escuro usando o seletor do Bootstrap --- */
+[data-bs-theme="dark"] {
+    --cor-fundo: #212529;
+    --cor-card: #2b3035;
+    --cor-texto-principal: #dee2e6;
+    --cor-texto-secundario: #adb5bd;
+    --cor-borda: #495057;
+    --cor-borda-input: #6c757d;
+}
+
+[data-bs-theme="dark"] body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+}
+
+[data-bs-theme="dark"] .card {
+    background-color: var(--cor-card);
+    border-color: var(--cor-borda);
+}
+
+/* Corrigido para campos de formulário no modo escuro */
+[data-bs-theme="dark"] form input,
+[data-bs-theme="dark"] form select,
+[data-bs-theme="dark"] .form-control {
+    background-color: #343a40;
+    border-color: var(--cor-borda-input);
+    color: var(--cor-texto-principal);
+}
+
+/* Corrigido para o Preenchimento Automático (Autofill) do Chrome no modo escuro */
+[data-bs-theme="dark"] input:-webkit-autofill,
+[data-bs-theme="dark"] input:-webkit-autofill:hover,
+[data-bs-theme="dark"] input:-webkit-autofill:focus,
+[data-bs-theme="dark"] input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px #343a40 inset !important; /* Fundo escuro */
+    -webkit-text-fill-color: var(--cor-texto-principal) !important; /* Texto claro */
+}
+
+
+/* --- Ajustes responsivos básicos --- */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .main-header nav a {
+        margin: 5px 0;
+    }
+    .header-venda {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .acoes-rapidas {
+        flex-wrap: wrap;
+    }
+    .table-data {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .table-data thead,
+    .table-data tbody,
+    .table-data tr,
+    .table-data th,
+    .table-data td {
+        display: inline-block;
+    }
+    .table-data tr {
+        margin-bottom: 15px;
+    }
+    .table-data th {
+        background-color: var(--cor-primaria);
+        color: white;
+        font-weight: bold;
+        padding: 8px;
+    }
+    .table-data td {
+        padding: 8px;
+        border: 1px solid var(--cor-borda);
+    }
+}

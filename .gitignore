@@ -1,0 +1,50 @@
+# Ambientes Virtuais
+.venv/
+venv/
+ENV/
+env/
+__pypackages__/
+
+# Arquivos de cache e compilados do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Arquivos de configuração sensíveis
+.env
+instance/
+
+# Arquivos de Log
+*.log
+*.log.*
+
+# Banco de dados local (se você usar SQLite para testes)
+*.sqlite3
+*.db
+
+# Arquivos de upload do usuário
+# Importante: Ignora todo o conteúdo das pastas de uploads
+# Considere estratégias de backup para esses arquivos em produção
+backend/static/uploads/
+
+# Arquivos de teste e cobertura de código
+.pytest_cache/
+.coverage
+htmlcov/
+nosetests.xml
+coverage.xml
+
+# Arquivos específicos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos de IDEs e editores de código
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,26 @@
+﻿{
+  "name": "pdv-techland-pro",
+  "version": "1.0.0",
+  "description": "Ponto de Venda TechLand Pro - Aplicação Desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "pdv",
+    "pos",
+    "flask",
+    "electron"
+  ],
+  "author": "WB Techland",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "electron-pos-printer": "^1.3.7"
+  }
+}
